@@ -1,286 +1,581 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mapa Mental TIFMA - Ultra Compacto</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infografía del Proceso Formativo - Examen Final</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
     
     body {
       font-family: 'Inter', sans-serif;
       background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
       margin: 0;
-      padding: 10px;
+      padding: 20px;
       min-height: 100vh;
-      font-size: 12px;
     }
     
-    .mapa-container {
-      max-width: 900px;
+    .infografia-container {
+      max-width: 1200px;
       margin: 0 auto;
       background: white;
-      border-radius: 8px;
-      padding: 8px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
     }
     
-    .nodo-central {
+    .header-section {
       text-align: center;
+      margin-bottom: 25px;
       background: linear-gradient(135deg, #667eea, #764ba2);
       color: white;
-      padding: 6px 10px;
-      border-radius: 20px;
-      margin: 5px auto;
-      max-width: 280px;
-      font-weight: 700;
-      font-size: 11px;
+      padding: 10px 20px;
+      border-radius: 12px;
     }
     
-    .rama-principal {
+    .proceso-flow {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
-      margin: 8px 0;
-    }
-    
-    .unidad-nodo {
-      background: white;
-      border-radius: 8px;
-      padding: 6px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
-      border: 2px solid;
-      text-align: center;
-    }
-    
-    .unidad-1 { border-color: #3b82f6; }
-    .unidad-2 { border-color: #10b981; }
-    .unidad-3 { border-color: #ec4899; }
-    
-    .titulo-unidad {
-      font-weight: 700;
-      font-size: 10px;
-      margin-bottom: 3px;
-    }
-    
-    .concepto-item {
-      background: #f8fafc;
-      padding: 2px 4px;
-      margin: 2px 0;
-      border-radius: 8px;
-      font-size: 9px;
-      font-weight: 500;
-      border: 1px solid transparent;
-    }
-    
-    .unidad-1 .concepto-item { color: #3b82f6; border-color: rgba(59,130,246,0.2); }
-    .unidad-2 .concepto-item { color: #10b981; border-color: rgba(16,185,129,0.2); }
-    .unidad-3 .concepto-item { color: #ec4899; border-color: rgba(236,72,153,0.2); }
-    
-    .proceso-rama {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 4px;
+      grid-template-columns: 180px auto 180px auto 180px;
       align-items: center;
-      margin: 8px 0;
+      gap: 12px;
+      margin: 25px auto;
+      max-width: 700px;
       background: #f8fafc;
-      padding: 4px;
-      border-radius: 6px;
+      padding: 15px;
+      border-radius: 12px;
+      border: 2px solid #e2e8f0;
     }
     
-    .etapa-proceso {
+    .flow-step {
       text-align: center;
-      padding: 3px;
-      border-radius: 4px;
-      font-size: 8px;
-      font-weight: 600;
-      color: white;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+      background: white;
+      padding: 12px;
+      border-radius: 10px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      border: 2px solid;
+      position: relative;
     }
     
-    .conceptualizacion { background: #3b82f6; }
-    .recoleccion { background: #10b981; }
-    .biografizacion { background: #ec4899; }
+    .flow-step.observar { border-color: #3b82f6; }
+    .flow-step.reflexionar { border-color: #10b981; }
+    .flow-step.transformar { border-color: #f59e0b; }
     
-    .flecha-proceso {
-      text-align: center;
-      font-size: 10px;
+    .flow-arrow {
+      font-size: 24px;
       color: #64748b;
       font-weight: bold;
     }
     
-    .dispositivos-seccion {
-      background: linear-gradient(135deg, #f59e0b, #d97706);
-      color: white;
-      padding: 4px;
-      border-radius: 6px;
-      margin: 8px 0;
-      text-align: center;
+    .unidades-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 20px;
+      margin: 25px 0;
     }
     
-    .dispositivos-titulo {
-      font-size: 9px;
-      font-weight: 700;
-      margin-bottom: 3px;
+    .unidad-card {
+      background: white;
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      border-top: 4px solid;
+      height: 100%;
     }
     
-    .dispositivos-grid {
+    .unidad-1 { border-top-color: #3b82f6; }
+    .unidad-2 { border-top-color: #10b981; }
+    .unidad-3 { border-top-color: #ec4899; }
+    
+    .conceptos-key {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 2px;
-      margin-top: 3px;
+      gap: 15px;
+      margin: 20px 0;
     }
     
-    .dispositivo-nodo {
-      background: rgba(255,255,255,0.2);
-      padding: 2px;
-      border-radius: 3px;
-      font-size: 8px;
-      font-weight: 500;
+    .concepto-item {
+      background: #f1f5f9;
+      padding: 15px;
+      border-radius: 10px;
+      border-left: 4px solid #3b82f6;
+      font-size: 14px;
+      transition: all 0.3s ease;
     }
     
-    .autores-rama {
-      background: #1e293b;
+    .concepto-item:hover {
+      background: #e0f2fe;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    
+    .marco-teorico {
+      background: linear-gradient(135deg, #1e293b, #334155);
       color: white;
-      padding: 4px;
-      border-radius: 6px;
-      margin: 8px 0;
-    }
-    
-    .autores-titulo {
-      text-align: center;
-      font-size: 9px;
-      font-weight: 700;
-      margin-bottom: 3px;
+      padding: 18px;
+      border-radius: 12px;
+      margin: 20px 0;
     }
     
     .autores-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2px;
-      margin-top: 3px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin-top: 20px;
     }
     
-    .autor-nodo {
-      background: rgba(255,255,255,0.15);
-      padding: 2px;
-      border-radius: 3px;
+    .autor-card {
+      background: rgba(255,255,255,0.1);
+      padding: 12px;
+      border-radius: 8px;
       text-align: center;
+      font-size: 12px;
     }
     
-    .autor-nombre {
-      font-weight: 600;
-      font-size: 8px;
-      color: #60a5fa;
+    .resultados-section {
+      background: linear-gradient(135deg, #ec4899, #be185d);
+      color: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin: 20px 0;
     }
     
-    .autor-concepto {
-      font-size: 7px;
-      opacity: 0.9;
+    .logros-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-top: 15px;
+    }
+    
+    .logro-item {
+      background: rgba(255,255,255,0.1);
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+    
+    .logro-item:hover {
+      background: rgba(255,255,255,0.2);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
     }
     
     .footer-info {
-      background: #f8fafc;
-      padding: 3px;
-      border-radius: 4px;
       text-align: center;
-      margin-top: 8px;
+      background: #f8fafc;
+      padding: 15px;
+      border-radius: 8px;
       color: #64748b;
-      font-size: 9px;
+      margin-top: 20px;
+    }
+    
+    .vinculacion-arrow {
+      position: relative;
+      margin: 20px 0;
+      text-align: center;
+    }
+    
+    .vinculacion-arrow::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #3b82f6, #10b981, #ec4899);
+      transform: translateY(-50%);
+    }
+    
+    .vinculacion-arrow span {
+      background: white;
+      padding: 8px 16px;
+      border-radius: 20px;
+      color: #1e293b;
       font-weight: 600;
+      font-size: 14px;
+      position: relative;
+      z-index: 1;
     }
     
     @media print {
       body { background: white; padding: 0; }
-      .mapa-container { box-shadow: none; }
+      .infografia-container { box-shadow: none; }
     }
   </style>
 </head>
 <body>
-  <div class="mapa-container">
+  <div class="infografia-container">
     
-    <!-- NODO CENTRAL -->
-    <div class="nodo-central">
-      🎓 PRÁCTICA 1: TIFMA - EXAMEN FINAL
+    <!-- HEADER PRINCIPAL -->
+    <div style="text-align: center; margin-bottom: 20px; background: #667eea; color: white; padding: 15px 20px; border-radius: 8px;">
+      <div style="display: flex; justify-content: center; align-items: center; gap: 20px;">
+        <h2 style="font-size: 1.5rem; font-weight: 600; margin: 0;">
+          Práctica 1: Observación y Análisis de la Práctica de la Enseñanza
+        </h2>
+      </div>
+      <div style="margin-top: 8px; font-size: 1.1rem; font-weight: 500;">
+        TIFMA - Trabajo Integrador Final de la Materia
+      </div>
+      <div style="margin-top: 5px; font-size: 0.9rem; opacity: 0.9;">
+        Infografía de Síntesis para Examen Final
+      </div>
     </div>
 
-    <!-- TRES UNIDADES PRINCIPALES -->
-    <div class="rama-principal">
+    <!-- TRES UNIDADES TEMÁTICAS -->
+   
+    <div class="unidades-grid">
       <!-- UNIDAD 1 -->
-      <div class="unidad-nodo unidad-1">
-        <div class="titulo-unidad">👩‍🏫 UNIDAD 1: PRÁCTICA DOCENTE</div>
-        <div class="concepto-item">REFLEXIÓN</div>
-        <div class="concepto-item">PROFESIONALIZACIÓN</div>
+      <div class="unidad-card unidad-1">
+        <div style="text-align: center; margin-bottom: 18px;">
+          <div style="font-size: 2.5rem; margin-bottom: 10px;">👩‍�</div>
+          <h3 style="font-weight: 700; color: #3b82f6; font-size: 1.2rem;">UNIDAD 1</h3>
+          <h4 style="font-weight: 600; color: #1e293b; font-size: 1rem; margin-top: 8px;">PRÁCTICA DOCENTE</h4>
+        </div>
+        
+        <div style="text-align: center; font-size: 1rem; line-height: 1.8;">
+          <div style="margin: 15px 0; color: #3b82f6; font-weight: 600;">
+            REFLEXIÓN
+          </div>
+          <div style="margin: 15px 0; color: #3b82f6; font-weight: 600;">
+            PROFESIONALIZACIÓN
+          </div>
+        </div>
       </div>
 
       <!-- UNIDAD 2 -->
-      <div class="unidad-nodo unidad-2">
-        <div class="titulo-unidad">🔍 UNIDAD 2: OBSERVACIÓN</div>
-        <div class="concepto-item">REGISTRO</div>
-        <div class="concepto-item">ANÁLISIS</div>
+      <div class="unidad-card unidad-2">
+        <div style="text-align: center; margin-bottom: 18px;">
+          <div style="font-size: 2.5rem; margin-bottom: 10px;">🔍</div>
+          <h3 style="font-weight: 700; color: #10b981; font-size: 1.2rem;">UNIDAD 2</h3>
+          <h4 style="font-weight: 600; color: #1e293b; font-size: 1rem; margin-top: 8px;">OBSERVACIÓN</h4>
+        </div>
+        
+        <div style="text-align: center; font-size: 1rem; line-height: 1.8;">
+          <div style="margin: 15px 0; color: #10b981; font-weight: 600;">
+            REGISTRO
+          </div>
+          <div style="margin: 15px 0; color: #10b981; font-weight: 600;">
+            ANÁLISIS
+          </div>
+        </div>
       </div>
 
       <!-- UNIDAD 3 -->
-      <div class="unidad-nodo unidad-3">
-        <div class="titulo-unidad">📖 UNIDAD 3: NARRATIVAS</div>
-        <div class="concepto-item">BIOGRAFÍA ESCOLAR</div>
-        <div class="concepto-item">IDENTIDAD DOCENTE</div>
-      </div>
-    </div>
-
-    <!-- PROCESO TEMPORAL -->
-    <div class="proceso-rama">
-      <div class="etapa-proceso conceptualizacion">CONCEPTUALIZACIÓN</div>
-      <div class="flecha-proceso">→</div>
-      <div class="etapa-proceso recoleccion">RECOLECCIÓN</div>
-      <div class="flecha-proceso">→</div>
-      <div class="etapa-proceso biografizacion">BIOGRAFIZACIÓN</div>
-    </div>
-
-    <!-- DISPOSITIVOS -->
-    <div class="dispositivos-seccion">
-      <div class="dispositivos-titulo">🔧 DISPOSITIVOS</div>
-      <div class="dispositivos-grid">
-        <div class="dispositivo-nodo">DIARIO ITINERANCIA</div>
-        <div class="dispositivo-nodo">OBSERVACIONES</div>
-        <div class="dispositivo-nodo">BIOGRAFÍA ESCOLAR</div>
-        <div class="dispositivo-nodo">ENTREVISTAS</div>
-      </div>
-    </div>
-
-    <!-- AUTORES CLAVE -->
-    <div class="autores-rama">
-      <div class="autores-titulo">📚 AUTORES CLAVE</div>
-      <div class="autores-grid">
-        <div class="autor-nodo">
-          <div class="autor-nombre">SCHÖN</div>
-          <div class="autor-concepto">Profesional Reflexivo</div>
+      <div class="unidad-card unidad-3">
+        <div style="text-align: center; margin-bottom: 18px;">
+          <div style="font-size: 2.5rem; margin-bottom: 10px;">📖</div>
+          <h3 style="font-weight: 700; color: #ec4899; font-size: 1.2rem;">UNIDAD 3</h3>
+          <h4 style="font-weight: 600; color: #1e293b; font-size: 1rem; margin-top: 8px;">NARRATIVAS</h4>
         </div>
-        <div class="autor-nodo">
-          <div class="autor-nombre">SANJURJO</div>
-          <div class="autor-concepto">Dispositivos</div>
-        </div>
-        <div class="autor-nodo">
-          <div class="autor-nombre">ALLIAUD</div>
-          <div class="autor-concepto">Biografía Escolar</div>
+        
+        <div style="text-align: center; font-size: 1rem; line-height: 1.8;">
+          <div style="margin: 15px 0; color: #ec4899; font-weight: 600;">
+            BIOGRAFÍA ESCOLAR
+          </div>
+          <div style="margin: 15px 0; color: #ec4899; font-weight: 600;">
+            IDENTIDAD DOCENTE
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- FOOTER -->
-    <div class="footer-info">
-      🎯 TIFMA - SÍNTESIS INTEGRADORA | ROSANA VALLEJOS
+    <!-- HILO CONDUCTOR: PROCESO FORMATIVO -->
+    <div style="background: linear-gradient(135deg, #f8fafc, #e0f2fe); padding: 25px; border-radius: 12px; margin: 30px 0; border: 2px solid #e2e8f0;">
+      <h3 style="text-align: center; font-weight: 700; color: #1e293b; font-size: 1.4rem; margin-bottom: 20px;">
+        🔄 PROCESO FORMATIVO TIFMA
+      </h3>
+      
+      <div style="display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 15px; align-items: center; margin: 20px 0;">
+        <!-- Unidad 1 - Semanas 1-4 -->
+        <div style="background: rgba(59,130,246,0.1); padding: 15px; border-radius: 10px; text-align: center; border: 2px solid #3b82f6;">
+          <div style="font-size: 1.5rem; margin-bottom: 8px;">🧭</div>
+          <strong style="color: #3b82f6; font-size: 0.9rem;">CONCEPTUALIZACIÓN</strong>
+          <p style="font-size: 0.8rem; margin: 5px 0; color: #64748b;">Definir práctica docente</p>
+        </div>
+        
+        <div style="font-size: 1.5rem; color: #64748b;">→</div>
+        
+        <!-- Unidad 2 - Semanas 5-8 -->
+        <div style="background: rgba(16,185,129,0.1); padding: 15px; border-radius: 10px; text-align: center; border: 2px solid #10b981;">
+          <div style="font-size: 1.5rem; margin-bottom: 8px;">�</div>
+          <strong style="color: #10b981; font-size: 0.9rem;">RECOLECCIÓN</strong>
+          <p style="font-size: 0.8rem; margin: 5px 0; color: #64748b;">Observaciones reglamentarias</p>
+        </div>
+        
+        <div style="font-size: 1.5rem; color: #64748b;">→</div>
+        
+        <!-- Unidad 3 - Semanas 9-12 -->
+        <div style="background: rgba(236,72,153,0.1); padding: 15px; border-radius: 10px; text-align: center; border: 2px solid #ec4899;">
+          <div style="font-size: 1.5rem; margin-bottom: 8px;">�</div>
+          <strong style="color: #ec4899; font-size: 0.9rem;">BIOGRAFIZACIÓN</strong>
+          <p style="font-size: 0.8rem; margin: 5px 0; color: #64748b;">Narrativas pedagógicas</p>
+        </div>
+      </div>
+      
+      <div style="text-align: center; margin-top: 15px; padding: 10px; background: rgba(255,255,255,0.7); border-radius: 8px;">
+        <span style="font-size: 0.9rem; color: #64748b; font-weight: 600;">
+          DIARIO DE ITINERANCIA + OBSERVACIONES + BIOGRAFÍA ESCOLAR
+        </span>
+      </div>
+    </div>
+
+    <!-- CONCEPTOS CLAVE TRANSVERSALES -->
+    
+    <!-- SÍNTESIS CONCEPTUAL FUNDAMENTAL -->
+    <div style="background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white; padding: 25px; border-radius: 12px; margin: 30px 0;">
+      <h3 style="text-align: center; font-weight: 700; font-size: 1.4rem; margin-bottom: 20px; color: white;">
+        🧩 PRÁCTICA REFLEXIVA EN LA FORMACIÓN DOCENTE
+      </h3>
+      
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0;">
+        <!-- Marco Contextual -->
+        <div style="background: rgba(255,255,255,0.15); padding: 18px; border-radius: 10px;">
+          <h4 style="color: #c7d2fe; font-weight: 600; font-size: 1rem; margin-bottom: 12px;">
+            🌍 CONTEXTO ACTUAL
+          </h4>
+          <div style="font-size: 0.85rem; line-height: 1.5; opacity: 0.95;">
+            • <strong>Cambio e incertidumbre</strong><br>
+            • <strong>Flexibilidad y creatividad</strong><br>
+            • <strong>Pensamiento crítico</strong>
+          </div>
+        </div>
+        
+        <!-- Competencia Central -->
+        <div style="background: rgba(255,255,255,0.15); padding: 18px; border-radius: 10px;">
+          <h4 style="color: #c7d2fe; font-weight: 600; font-size: 1rem; margin-bottom: 12px;">
+            🎯 REFLEXIÓN SOBRE LA ACCIÓN
+          </h4>
+          <div style="font-size: 0.85rem; line-height: 1.5; opacity: 0.95;">
+            • <strong>¿Por qué enseño así?</strong><br>
+            • <strong>¿Cómo mejoro?</strong><br>
+            • <strong>Revisión continua</strong>
+          </div>
+        </div>
+        
+        <!-- Observación como Dispositivo -->
+        <div style="background: rgba(255,255,255,0.15); padding: 18px; border-radius: 10px;">
+          <h4 style="color: #c7d2fe; font-weight: 600; font-size: 1rem; margin-bottom: 12px;">
+            👁️ OBSERVACIÓN REFLEXIVA
+          </h4>
+          <div style="font-size: 0.85rem; line-height: 1.5; opacity: 0.95;">
+            • <strong>Mirar con intención</strong><br>
+            • <strong>Superar la reproducción</strong><br>
+            • <strong>Sistematización</strong>
+          </div>
+        </div>
+        
+        <!-- Autobiografía Escolar -->
+        <div style="background: rgba(255,255,255,0.15); padding: 18px; border-radius: 10px;">
+          <h4 style="color: #c7d2fe; font-weight: 600; font-size: 1rem; margin-bottom: 12px;">
+            📝 BIOGRAFÍA ESCOLAR
+          </h4>
+          <div style="font-size: 0.85rem; line-height: 1.5; opacity: 0.95;">
+            • <strong>Historia personal</strong><br>
+            • <strong>Modelos internalizados</strong><br>
+            • <strong>Desnaturalización</strong>
+          </div>
+        </div>
+      </div>
+      
+      <div style="text-align: center; margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.1); border-radius: 8px;">
+        <h4 style="color: #c7d2fe; font-weight: 600; font-size: 1rem; margin-bottom: 8px;">
+          🔍 RUTINAS DE PENSAMIENTO
+        </h4>
+        <div style="font-size: 0.9rem; opacity: 0.95;">
+          <strong>"¿Qué ves? - ¿Qué está ocurriendo? - ¿Qué te hace decir eso?"</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- DISPOSITIVO SEGÚN SANJURJO -->
+    <div style="background: linear-gradient(135deg, #0f172a, #1e293b); color: white; padding: 25px; border-radius: 12px; margin: 30px 0;">
+      <h3 style="text-align: center; font-weight: 700; font-size: 1.4rem; margin-bottom: 20px; color: white;">
+        ⚙️ LA OBSERVACIÓN COMO DISPOSITIVO DE FORMACIÓN
+      </h3>
+      
+      <div style="display: grid; grid-template-columns: 1fr; gap: 15px; margin: 20px 0;">
+        <!-- Definición Central -->
+        <div style="background: rgba(255,255,255,0.1); padding: 18px; border-radius: 10px; text-align: center;">
+          <h4 style="color: #fbbf24; font-weight: 600; font-size: 1rem; margin-bottom: 10px;">
+            📚 ¿POR QUÉ ES UN DISPOSITIVO? (Sanjurjo, 2009)
+          </h4>
+          <p style="font-size: 0.9rem; margin: 0; opacity: 0.95; font-style: italic;">
+            "No es un simple 'mirar': es un artificio complejo que organiza, analiza y provoca transformaciones"
+          </p>
+        </div>
+        
+        <!-- Tres características principales -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px;">
+          <div style="background: rgba(255,255,255,0.1); padding: 18px; border-radius: 10px;">
+            <h4 style="color: #60a5fa; font-weight: 600; font-size: 1rem; margin-bottom: 10px;">
+              🔄 CONFRONTA MARCOS TEÓRICOS
+            </h4>
+            <div style="font-size: 0.85rem; line-height: 1.5; opacity: 0.95;">
+              • <strong>Problematiza situaciones</strong><br>
+              • <strong>Construye significados</strong><br>
+              • <strong>Interpretación crítica</strong>
+            </div>
+          </div>
+          
+          <div style="background: rgba(255,255,255,0.1); padding: 18px; border-radius: 10px;">
+            <h4 style="color: #34d399; font-weight: 600; font-size: 1rem; margin-bottom: 10px;">
+              🌉 PUENTE TEORÍA-PRÁCTICA
+            </h4>
+            <div style="font-size: 0.85rem; line-height: 1.5; opacity: 0.95;">
+              • <strong>Sistematización reflexiva</strong><br>
+              • <strong>Momentos diferidos (Jackson)</strong><br>
+              • <strong>Articulación conceptual</strong>
+            </div>
+          </div>
+          
+          <div style="background: rgba(255,255,255,0.1); padding: 18px; border-radius: 10px;">
+            <h4 style="color: #f472b6; font-weight: 600; font-size: 1rem; margin-bottom: 10px;">
+              🎯 TRANSFORMA EL HABITUS
+            </h4>
+            <div style="font-size: 0.85rem; line-height: 1.5; opacity: 0.95;">
+              • <strong>Revisa supuestos</strong><br>
+              • <strong>Pensamiento complejo</strong><br>
+              • <strong>"Pensar sobre lo que se piensa"</strong>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Resultado Final -->
+        <div style="background: rgba(255,255,255,0.1); padding: 18px; border-radius: 10px; text-align: center;">
+          <h4 style="color: #fbbf24; font-weight: 600; font-size: 1rem; margin-bottom: 10px;">
+            ✨ RESULTADO: PROFESIONAL REFLEXIVO
+          </h4>
+          <div style="font-size: 0.85rem; opacity: 0.95;">
+            <strong>Autonomía • Creatividad • Compromiso • Capacidad de enfrentar la complejidad educativa</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Síntesis conceptual -->
+      <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 8px; border-left: 4px solid #fbbf24;">
+        <p style="font-size: 0.85rem; margin: 0; opacity: 0.95; text-align: center; font-style: italic;">
+          <strong>SÍNTESIS:</strong> "La observación no es pasiva: es un ejercicio intelectual que media entre teoría y acción, genera reflexión crítica y posibilita la transformación de las prácticas docentes"
+        </p>
+      </div>
+    </div>
+
+    <!-- DISPOSITIVOS PARA LA FORMACIÓN -->
+    <div style="background: linear-gradient(135deg, #f59e0b, #d97706); color: white; padding: 25px; border-radius: 12px; margin: 30px 0;">
+      <h3 style="text-align: center; font-weight: 700; font-size: 1.4rem; margin-bottom: 20px; color: white;">
+        🔧 DISPOSITIVOS PARA LA FORMACIÓN
+      </h3>
+      
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0;">
+        <div style="background: rgba(255,255,255,0.15); padding: 18px; border-radius: 10px; text-align: center;">
+          <h4 style="color: #fbbf24; font-weight: 600; font-size: 1.1rem; margin: 0;">
+            📋 DIARIO DE ITINERANCIA
+          </h4>
+        </div>
+        
+        <div style="background: rgba(255,255,255,0.15); padding: 18px; border-radius: 10px; text-align: center;">
+          <h4 style="color: #fbbf24; font-weight: 600; font-size: 1.1rem; margin: 0;">
+            👁️ OBSERVACIONES REGLAMENTARIAS
+          </h4>
+        </div>
+        
+        <div style="background: rgba(255,255,255,0.15); padding: 18px; border-radius: 10px; text-align: center;">
+          <h4 style="color: #fbbf24; font-weight: 600; font-size: 1.1rem; margin: 0;">
+            📖 BIOGRAFÍA ESCOLAR
+          </h4>
+        </div>
+        
+        <div style="background: rgba(255,255,255,0.15); padding: 18px; border-radius: 10px; text-align: center;">
+          <h4 style="color: #fbbf24; font-weight: 600; font-size: 1.1rem; margin: 0;">
+            💬 ENTREVISTAS A DOCENTES
+          </h4>
+        </div>
+      </div>
+    </div>
+
+    <!-- REFERENCIAS BIBLIOGRÁFICAS -->
+    <div class="footer-info" style="background: linear-gradient(135deg, #1e293b, #334155); color: white;">
+      <h3 style="font-weight: 700; font-size: 1.1rem; margin-bottom: 15px; color: white;">
+        � AUTORES DE REFERENCIA
+      </h3>
+      
+      <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+        <!-- Unidad 1 -->
+        <div style="background: rgba(59,130,246,0.2); padding: 12px; border-radius: 8px; border-left: 4px solid #3b82f6;">
+          <strong style="color: #3b82f6; font-size: 0.9rem;">PRÁCTICA DOCENTE</strong><br>
+          <span style="opacity: 0.9; font-size: 0.8rem;">Schön - Profesional Reflexivo</span><br>
+          <span style="opacity: 0.9; font-size: 0.8rem;">Davini - Tradiciones</span>
+        </div>
+        <!-- Unidad 2 -->
+        <div style="background: rgba(16,185,129,0.2); padding: 12px; border-radius: 8px; border-left: 4px solid #10b981;">
+          <strong style="color: #10b981; font-size: 0.9rem;">OBSERVACIÓN</strong><br>
+          <span style="opacity: 0.9; font-size: 0.8rem;">Anijovich - Observación</span><br>
+          <span style="opacity: 0.9; font-size: 0.8rem;">Sanjurjo - Dispositivos</span>
+        </div>
+        <!-- Unidad 3 -->
+        <div style="background: rgba(236,72,153,0.2); padding: 12px; border-radius: 8px; border-left: 4px solid #ec4899;">
+          <strong style="color: #ec4899; font-size: 0.9rem;">NARRATIVAS</strong><br>
+          <span style="opacity: 0.9; font-size: 0.8rem;">Alliaud - Biografía Escolar</span><br>
+          <span style="opacity: 0.9; font-size: 0.8rem;">Camilloni - Buena Clase</span>
+        </div>
+      </div>
+      
+      <!-- Reflexión Final del Proceso -->
+      <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+        <h4 style="color: #fbbf24; font-weight: 600; font-size: 1.1rem; margin: 0; text-align: center;">
+          🎯 TIFMA - SÍNTESIS INTEGRADORA
+        </h4>
+      </div>
+      
+      <div style="text-align: center; background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px;">
+        <span style="font-size: 1rem; font-weight: 600;">
+          ROSANA VALLEJOS
+        </span>
+      </div>
     </div>
 
   </div>
 
+  <!-- Script para impresión/captura -->
   <script>
+    // Función para optimizar la captura de pantalla
+    function prepareForCapture() {
+      document.body.style.background = 'white';
+      document.querySelector('.infografia-container').style.boxShadow = 'none';
+      window.print();
+    }
+    
+    // Función para mostrar/ocultar detalles de conceptos
+    function toggleConcepto(elemento) {
+      // Solo efecto visual sin mostrar definiciones
+      if (elemento.style.backgroundColor === 'rgb(224, 242, 254)') {
+        elemento.style.backgroundColor = '#f1f5f9';
+        elemento.style.transform = 'scale(1)';
+      } else {
+        elemento.style.backgroundColor = '#e0f2fe';
+        elemento.style.transform = 'scale(1.05)';
+        elemento.style.transition = 'all 0.3s ease';
+      }
+    }
+    
+    // Función para mostrar/ocultar detalles de logros
+    function toggleLogro(elemento) {
+      // Solo efecto visual sin mostrar definiciones
+      if (elemento.style.backgroundColor === 'rgba(255, 255, 255, 0.25)') {
+        elemento.style.backgroundColor = 'rgba(255,255,255,0.1)';
+        elemento.style.transform = 'scale(1)';
+      } else {
+        elemento.style.backgroundColor = 'rgba(255,255,255,0.25)';
+        elemento.style.transform = 'scale(1.05)';
+        elemento.style.transition = 'all 0.3s ease';
+      }
+    }
+    
+    // Agregar botón de captura si es necesario
     window.addEventListener('keydown', function(e) {
       if (e.ctrlKey && e.key === 'p') {
         e.preventDefault();
-        document.body.style.background = 'white';
-        document.querySelector('.mapa-container').style.boxShadow = 'none';
-        window.print();
+        prepareForCapture();
       }
     });
   </script>
